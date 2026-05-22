@@ -16,5 +16,4 @@ Finding that one specific calibration cube among thousands of files can be a pai
 ## The 3D Viewer
 Clicking on a model opens the detail page. Here you can actually preview the STL or 3MF file right in your browser. You can rotate, zoom, and inspect the model before deciding if it's the right one to print.
 
-## Folder View
-If you prefer a more traditional file explorer approach, you can switch to the Folder View. This lets you navigate your library exactly how it is structured on your hard drive. 
+
