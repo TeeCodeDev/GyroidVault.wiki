@@ -1,6 +1,6 @@
 # Slicer Integration
 
-One of my favorite features of GyroidVault is the "Send to Slicer" button. Instead of downloading a file to your downloads folder, then opening your slicer, and then dragging it in... you can just click one button.
+GyroidVault includes a convenient "Send to Slicer" button. Instead of manually downloading a file, opening your slicer, and dragging it in, you can directly open it with a single click.
 
 ## How it works
 GyroidVault uses custom protocol handlers to talk directly to the slicer software installed on your computer. 
@@ -9,6 +9,7 @@ Currently supported slicers:
 - Bambu Studio
 - PrusaSlicer
 - Orca Slicer
+- Elegoo Slicer
 
 ## Setup
 Actually, there is no real setup required! As long as you have the slicer installed on your computer, your operating system already knows how to handle the links.
