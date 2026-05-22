@@ -9,8 +9,8 @@ Your main view shows all the 3D models found in your `/library` path. GyroidVaul
 Finding that one specific calibration cube among thousands of files can be a pain. That's why GyroidVault gives you multiple ways to organize your library:
 
 - **Categories:** The highest level of organization. Use these for broad groupings (e.g., `Functional Prints`, `Miniatures`, `Household`).
-- **Collections:** Think of these as specific projects or folders. You can group related models into a single collection (like "Voron 2.4 Build" or "D&D Campaign").
-- **Tags:** You can assign multiple tags to a model (e.g., `calibration`, `gridfinity`, `needs-supports`). This makes filtering and searching super easy.
+- **Collections:** Think of these as specific projects or folders. You can group related models into a single collection (like "Skadis" or "Gridfinity").
+- **Tags:** You can assign multiple tags to a model (e.g., `calibration`, `print-in-place`, `needs-supports`). This makes filtering and searching super easy.
 
 ### Bulk Actions
 Got a huge library that you need to organize quickly? Use the bulk selection tool to select multiple models at once. From there, you can apply tags, add them to a collection, or move them to a new category in one fell swoop.
