@@ -5,13 +5,15 @@ Once you have GyroidVault running and your library mapped, you're ready to start
 ## The Dashboard
 Your main view shows all the 3D models found in your `/library` path. GyroidVault automatically extracts thumbnails if they are available (like in 3MF files) or generates them for STLs.
 
-## Organizing with Tags and Collections
-Finding that one specific calibration cube among thousands of files can be a pain. That's why GyroidVault uses Tags and Collections.
+## Organizing with Tags, Categories, and Collections
+Finding that one specific calibration cube among thousands of files can be a pain. That's why GyroidVault gives you multiple ways to organize your library:
 
-- **Tags:** You can assign multiple tags to a model (e.g., `calibration`, `gridfinity`, `toys`). This makes filtering super easy.
-- **Collections:** Think of these as projects or folders. You can group related models into a single collection (like "Voron 2.4 Build").
+- **Categories:** The highest level of organization. Use these for broad groupings (e.g., `Functional Prints`, `Miniatures`, `Household`).
+- **Collections:** Think of these as specific projects or folders. You can group related models into a single collection (like "Voron 2.4 Build" or "D&D Campaign").
+- **Tags:** You can assign multiple tags to a model (e.g., `calibration`, `gridfinity`, `needs-supports`). This makes filtering and searching super easy.
 
-*Tip: In a future update, we'll be adding bulk actions so you can tag or move multiple files at once!*
+### Bulk Actions
+Got a huge library that you need to organize quickly? Use the bulk selection tool to select multiple models at once. From there, you can apply tags, add them to a collection, or move them to a new category in one fell swoop.
 
 ## The 3D Viewer
 Clicking on a model opens the detail page. Here you can actually preview the STL or 3MF file right in your browser. You can rotate, zoom, and inspect the model before deciding if it's the right one to print.
