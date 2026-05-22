@@ -9,14 +9,10 @@ By default, GyroidVault is a private vault. You can create additional user accou
 - You can add new users and give them their own login credentials.
 - This is great if multiple people in your household use the 3D printer and need access to the library.
 
-## Public Sharing
-By default, anyone who can access your GyroidVault instance (for example, on your local home network) can already browse and view your models. User accounts are only required to *manage* the vault (upload, edit, delete).
+## Public Sharing & Direct Links
+Because GyroidVault is designed for your local network, everything is open by default: anyone who can access the web interface can browse your entire collection. User accounts are only required to *manage* the vault (upload, edit, delete).
 
-However, if you want to share one specific model with someone outside your network (assuming your server is accessible), you can use the **Share** feature.
-
-- You can generate a unique, shareable link for a specific model.
-- Anyone with that specific link gets a clean page where they can view and download just that model.
-- They won't need an account, and they can't edit or delete your files.
+When you use the **Share** button on a model, it generates a direct, clean link to that specific item. This is purely for convenience: if you want to show a specific model to a friend, you can just send them the link and they will land exactly on the right page without having to search through your whole library.
 
 ## SMTP (Email) Settings
 GyroidVault can send email notifications (like password resets or system alerts). To enable this, you need to configure your SMTP server details.
