@@ -2,8 +2,11 @@
 
 Once you have GyroidVault running and your library mapped, you're ready to start organizing. The interface is designed to be as intutive as possible.
 
-## The Dashboard
+## The Dashboard & Library Views
 Your main view shows all the 3D models found in your `/library` path. GyroidVault automatically extracts thumbnails if they are available (like in 3MF files) or generates them for STLs.
+
+By default, the library is displayed as a flat grid of all your models. However, if you prefer to navigate your collection exactly as it is structured on your physical hard drive, you can switch to **Folder View**. 
+You can enable this by going to *Settings -> System Settings* and changing the *Library View Mode* to "Folder View (browse disk)". This will replace the flat grid with an interactive file tree and folder navigation.
 
 ## Organizing with Tags, Categories, and Collections
 Finding that one specific calibration cube among thousands of files can be a pain. That's why GyroidVault gives you multiple ways to organize your library:
