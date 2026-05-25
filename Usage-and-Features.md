@@ -8,6 +8,13 @@ Your main view shows all the 3D models found in your `/library` path. GyroidVaul
 By default, the library is displayed as a flat grid of all your models. However, if you prefer to navigate your collection exactly as it is structured on your physical hard drive, you can switch to **Folder View**. 
 You can enable this by going to *Settings -> System Settings* and changing the *Library View Mode* to "Folder View (browse disk)". This will replace the flat grid with an interactive file tree and folder navigation.
 
+## File Structure & How Models Are Created
+GyroidVault is designed around the concept that a **Folder** on your disk represents a single **Model** in the database. 
+- When the background scanner reads your `/library` directory, every subfolder it finds that contains 3D files (`.stl`, `.3mf`, etc.) is imported as one "Model". 
+- All files inside that subfolder are grouped under that single model. 
+- If you have multiple `.stl` or `.3mf` files in the same folder, they will all belong to the same model.
+- **Tip:** Avoid dumping all your raw `.stl` files directly into the root of your library. Always organize them into subfolders (e.g., `Library/Vase/vase.stl`), otherwise GyroidVault might group them all together or ignore them.
+
 ## Organizing with Tags, Categories, and Collections
 Finding that one specific calibration cube among thousands of files can be a pain. That's why GyroidVault gives you multiple ways to organize your library:
 
@@ -18,7 +25,8 @@ Finding that one specific calibration cube among thousands of files can be a pai
 ### Bulk Actions
 Got a huge library that you need to organize quickly? Use the bulk selection tool to select multiple models at once. From there, you can apply tags, add them to a collection, or move them to a new category in one fell swoop.
 
-## The 3D Viewer
-Clicking on a model opens the detail page. Here you can actually preview the STL or 3MF file right in your browser. You can rotate, zoom, and inspect the model before deciding if it's the right one to print.
+## The 3D Viewer & Previews
+Clicking on a model opens the detail page. Here you can actually preview the STL or standard 3MF files right in your browser. You can rotate, zoom, and inspect the model before deciding if it's the right one to print.
 
-
+**A note on Bambu Studio 3MF files:**
+Bambu Studio injects custom, proprietary data into their 3MF files that standard web 3D viewers cannot easily render. For Bambu 3MF files, GyroidVault will extract and display the static 2D thumbnail picture embedded inside the file, but it cannot currently render the full interactive 3D preview. Standard STL files and generic 3MF files will render in full 3D perfectly.
