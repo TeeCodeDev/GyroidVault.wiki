@@ -11,7 +11,6 @@ GyroidVault uses custom protocol handlers (deep links) to communicate directly w
 |---|---|---|
 | **OrcaSlicer** | ✅ Fully supported | Works with any self-hosted URL |
 | **Elegoo Slicer** | ✅ Fully supported | OrcaSlicer fork, same protocol |
-| **Creality Print** | ✅ Fully supported | OrcaSlicer fork, same protocol |
 | **Ultimaker Cura** | ✅ Fully supported | Registers `cura://` protocol at installation |
 
 ## Why is PrusaSlicer / Bambu Studio not listed?
@@ -20,7 +19,9 @@ GyroidVault uses custom protocol handlers (deep links) to communicate directly w
 
 **Bambu Studio** has a similar restriction, only accepting files from `makerworld.com`. Since GyroidVault is self-hosted, Bambu Studio will reject the download request.
 
-Both slicers work fine if you use the regular **Download** button in GyroidVault and then drag the file into the slicer manually.
+**Creality Print** claims to support a custom URI scheme (`creality-print://`), but their Windows installer notoriously fails to register this protocol in the Windows Registry (especially for custom installation paths). Because this is a bug in the slicer's installation process that we cannot fix from the web, it has been removed from the supported list to prevent confusion.
+
+These slicers work fine if you use the regular **Download** button in GyroidVault and then drag the file into the slicer manually.
 
 ## Setup
 No setup required! As long as you have one of the supported slicers installed on your computer, your operating system already knows how to handle the protocol links.
