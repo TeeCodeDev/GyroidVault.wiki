@@ -12,6 +12,7 @@ GyroidVault uses custom protocol handlers (deep links) to communicate directly w
 | **OrcaSlicer** | ✅ Fully supported | Works with any self-hosted URL |
 | **Elegoo Slicer** | ✅ Fully supported | OrcaSlicer fork, same protocol |
 | **Creality Print** | ✅ Fully supported | OrcaSlicer fork, same protocol |
+| **Ultimaker Cura** | ✅ Fully supported | Registers `cura://` protocol at installation |
 
 ## Why is PrusaSlicer / Bambu Studio not listed?
 
