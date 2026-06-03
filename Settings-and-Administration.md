@@ -9,8 +9,14 @@ By default, GyroidVault is a private vault. You can create additional user accou
 - You can add new users and give them their own login credentials.
 - This is great if multiple people in your household use the 3D printer and need access to the library.
 
+## System & Privacy Settings
+In GyroidVault, you have granular control over how public your library is via the **System** tab in your settings:
+
+- **Enable Open Registration**: When enabled, anyone visiting your Vault can create an account via the Register tab on the login screen. Disabling this hides the register option, ensuring only you can manually invite/create users.
+- **Private Instance Mode**: By default, GyroidVault is public to anyone on your network. If you enable Private Instance Mode, unauthenticated guests will be forced to a full-screen login prompt. They will not be able to browse or view any models until they log in.
+
 ## Public Sharing & Direct Links
-Because GyroidVault is designed for your local network, everything is open by default: anyone who can access the web interface can browse your entire collection. User accounts are only required to *manage* the vault (upload, edit, delete).
+By default (if Private Instance Mode is OFF), anyone who can access the web interface can browse your entire collection. User accounts are only required to *manage* the vault (upload, edit, delete).
 
 When you use the **Share** button on a model, it generates a direct, clean link to that specific item. This is purely for convenience: if you want to show a specific model to a friend, you can just send them the link and they will land exactly on the right page without having to search through your whole library.
 

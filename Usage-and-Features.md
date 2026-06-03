@@ -13,13 +13,14 @@ GyroidVault is designed around the concept that a **Folder** on your disk repres
 - When the background scanner reads your `/library` directory, every subfolder it finds that contains 3D files (`.stl`, `.3mf`, etc.) is imported as one "Model". 
 - All files inside that subfolder are grouped under that single model. 
 - If you have multiple `.stl` or `.3mf` files in the same folder, they will all belong to the same model.
+- **Documentation**: You can also include `.pdf`, `.md`, or `.txt` files in these folders or upload them directly! GyroidVault will automatically separate them into a handy "Documentation" tab under the model, keeping your 3D files clutter-free. Ideal for assembly instructions or print guides.
 - **Tip:** Avoid dumping all your raw `.stl` files directly into the root of your library. Always organize them into subfolders (e.g., `Library/Vase/vase.stl`), otherwise GyroidVault might group them all together or ignore them.
 
 ## Organizing with Tags, Categories, and Collections
 Finding that one specific calibration cube among thousands of files can be a pain. That's why GyroidVault gives you multiple ways to organize your library:
 
 - **Categories:** The highest level of organization. Use these for broad groupings (e.g., `Functional Prints`, `Miniatures`, `Household`).
-- **Collections:** Think of these as specific projects or folders. You can group related models into a single collection (like "Skadis" or "Gridfinity").
+- **Collections:** Think of these as specific projects or folders. You can group related models into a single collection (like "Skadis" or "Gridfinity"). You can also set a Collection to **Private**, which hides it (and its contents) completely from anyone without an admin account.
 - **Tags:** You can assign multiple tags to a model (e.g., `calibration`, `print-in-place`, `needs-supports`). This makes filtering and searching super easy.
 
 ### Bulk Actions
