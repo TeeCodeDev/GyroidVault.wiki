@@ -15,6 +15,9 @@ The in-browser 3D viewer is pretty powerful, but very complex and high-poly STL 
 ### My thumbnails are missing
 If you just added a bunch of new files, give the server a few minutes to process them. Generating thumbnails in the background can take a little bit of time for large batches.
 
+### Mac / Apple Silicon Users (localhost not responding)
+If GyroidVault doesn't respond on `http://localhost:3457/` after starting the Docker container, try navigating to `http://127.0.0.1:3457/` instead. This is a common Docker networking quirk on Mac OSX where `localhost` fails to resolve the bound port correctly.
+
 ---
 
 If your issue isn't listed here, please open a bug report on the GitHub repository so I can take a look!

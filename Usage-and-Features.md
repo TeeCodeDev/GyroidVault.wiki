@@ -24,7 +24,9 @@ Finding that one specific calibration cube among thousands of files can be a pai
 - **Tags:** You can assign multiple tags to a model (e.g., `calibration`, `print-in-place`, `needs-supports`). This makes filtering and searching super easy.
 
 ### Bulk Actions
-Got a huge library that you need to organize quickly? Use the bulk selection tool to select multiple models at once. From there, you can apply tags, add them to a collection, or move them to a new category in one fell swoop.
+Got a huge library that you need to organize quickly? Use the bulk selection tool to select multiple models at once. 
+- In **Folder View**, you can select multiple items to tag, delete, or move them. 
+- In **Model View (Flat Grid)**, you can use `Ctrl+Click` (or `Shift+Click` for a range) on model cards to select multiple items at once. A Bulk Action Bar will appear, allowing you to quickly apply tags, add them to a collection, or delete them in one fell swoop.
 
 ## The 3D Viewer & Previews
 Clicking on a model opens the detail page. Here you can actually preview the STL or standard 3MF files right in your browser. You can rotate, zoom, and inspect the model before deciding if it's the right one to print.

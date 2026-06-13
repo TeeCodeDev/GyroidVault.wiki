@@ -3,9 +3,14 @@
 GyroidVault gives you full control over who has access to your library and how the system communicates. You can find these options in the Settings menu (assuming you are logged in as an administrator).
 
 ## User Management
-By default, GyroidVault is a private vault. You can create additional user accounts if you want to share access with family members or friends.
+By default, GyroidVault is a private vault. You can create additional user accounts if you want to share access with family members or friends, and assign them specific roles to control what they can do:
 
-- Go to the **Users** section in the settings.
+- **Admin**: Has full access to everything. Can change system settings, manage users, and delete any file. (Note: The first registered user automatically becomes the Admin).
+- **Uploader**: Can upload new models, and edit/delete their *own* models and files.
+- **Viewer**: A read-only role. Viewers can browse the library, preview models in 3D, and download files, but all upload, edit, and delete buttons are completely hidden from their interface.
+
+To manage users:
+- Go to the **Users** section in the settings (requires Admin role).
 - You can add new users and give them their own login credentials.
 - This is great if multiple people in your household use the 3D printer and need access to the library.
 
