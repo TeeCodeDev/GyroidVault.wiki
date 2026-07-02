@@ -20,6 +20,12 @@ In GyroidVault, you have granular control over how public your library is via th
 - **Enable Open Registration**: When enabled, anyone visiting your Vault can create an account via the Register tab on the login screen. Disabling this hides the register option, ensuring only you can manually invite/create users.
 - **Private Instance Mode**: By default, GyroidVault is public to anyone on your network. If you enable Private Instance Mode, unauthenticated guests will be forced to a full-screen login prompt. They will not be able to browse or view any models until they log in.
 
+## Printer Configuration (Moonraker / Klipper)
+GyroidVault allows you to connect directly to your 3D printers via the **Printers** settings tab (Admin only).
+- You can add multiple Klipper/Moonraker instances by specifying their Name and IP/URL (e.g., `http://192.168.1.100`).
+- If your printer requires an API Key for remote access, you can securely enter it here.
+- Once configured, all users can use the "Send to Printer" button on G-Code files to push prints directly to the machine's `gcodes` folder.
+
 ## Public Sharing & Direct Links
 By default (if Private Instance Mode is OFF), anyone who can access the web interface can browse your entire collection. User accounts are only required to *manage* the vault (upload, edit, delete).
 
