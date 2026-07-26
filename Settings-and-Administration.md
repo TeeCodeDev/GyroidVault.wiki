@@ -14,11 +14,16 @@ To manage users:
 - You can add new users and give them their own login credentials.
 - This is great if multiple people in your household use the 3D printer and need access to the library.
 
-## System & Privacy Settings
-In GyroidVault, you have granular control over how public your library is via the **System** tab in your settings:
+## Security & Access Control
+Under the **Security** settings tab (Admin only):
+- **Enable Open Registration**: Toggle whether anyone visiting your Vault can create an account.
+- **Private Instance Mode**: Toggle whether unauthenticated guests are forced to log in before viewing any content.
+- **IP Auto-Block & Rate Limits**: View IP addresses flagged for failed login attempts and unblock them with 1 click.
 
-- **Enable Open Registration**: When enabled, anyone visiting your Vault can create an account via the Register tab on the login screen. Disabling this hides the register option, ensuring only you can manually invite/create users.
-- **Private Instance Mode**: By default, GyroidVault is public to anyone on your network. If you enable Private Instance Mode, unauthenticated guests will be forced to a full-screen login prompt. They will not be able to browse or view any models until they log in.
+## Maintenance & Duplicates
+Under the **Maintenance** settings tab (Admin only):
+- **Duplicate File Finder**: Scan your entire library using SHA-256 file hashes to detect identical 3D models across different folders.
+- **System Logs**: View and clear system activity logs.
 
 ## Printer Configuration (Moonraker / Klipper)
 GyroidVault allows you to connect directly to your 3D printers via the **Printers** settings tab (Admin only).
