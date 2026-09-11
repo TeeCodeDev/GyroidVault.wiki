@@ -1,44 +1,60 @@
 # Settings & Administration
 
-GyroidVault gives you full control over who has access to your library and how the system communicates. You can find these options in the Settings menu (assuming you are logged in as an administrator).
+GyroidVault provides system administrators with fine-grained control over user roles, printer connections, security posture, and library maintenance. Access these panels by clicking the **Settings** icon in the sidebar (Admin access required for most tabs).
 
-## User Management
-By default, GyroidVault is a private vault. You can create additional user accounts if you want to share access with family members or friends, and assign them specific roles to control what they can do:
+---
 
-- **Admin**: Has full access to everything. Can change system settings, manage users, and delete any file. (Note: The first registered user automatically becomes the Admin).
-- **Uploader**: Can upload new models, and edit/delete their *own* models and files.
-- **Viewer**: A read-only role. Viewers can browse the library, preview models in 3D, and download files, but all upload, edit, and delete buttons are completely hidden from their interface.
+## 1. User Management & Roles
 
-To manage users:
-- Go to the **Users** section in the settings (requires Admin role).
-- You can add new users and give them their own login credentials.
-- This is great if multiple people in your household use the 3D printer and need access to the library.
+GyroidVault supports multi-user environments with Role-Based Access Control (RBAC):
 
-## Security & Access Control
-Under the **Security** settings tab (Admin only):
-- **Enable Open Registration**: Toggle whether anyone visiting your Vault can create an account.
-- **Private Instance Mode**: Toggle whether unauthenticated guests are forced to log in before viewing any content.
-- **IP Auto-Block & Rate Limits**: View IP addresses flagged for failed login attempts and unblock them with 1 click.
+| Role | Permissions |
+|---|---|
+| **Admin** | Full system control. Can alter global settings, manage all users, review security logs, unblock IPs, and modify/delete any model. The first registered user is automatically an Admin. |
+| **Uploader** | Can upload new models, edit tags/categories, and manage their own models and files. Cannot alter global system or security settings. |
+| **Viewer** | Read-only mode. Can browse public models, preview 3D geometries, and download files. All editing, deletion, and upload controls are stripped from the interface. |
 
-## Maintenance & Duplicates
-Under the **Maintenance** settings tab (Admin only):
-- **Duplicate File Finder**: Scan your entire library using SHA-256 file hashes to detect identical 3D models across different folders.
-- **System Logs**: View and clear system activity logs.
+To invite users:
+- Navigate to **Settings → Users**.
+- If SMTP is configured, send email invitations directly.
+- Alternatively, generate registration tokens for manual sign-up.
 
-## Printer Configuration (Moonraker / Klipper)
-GyroidVault allows you to connect directly to your 3D printers via the **Printers** settings tab (Admin only).
-- You can add multiple Klipper/Moonraker instances by specifying their Name and IP/URL (e.g., `http://192.168.1.100`).
-- If your printer requires an API Key for remote access, you can securely enter it here.
-- Once configured, all users can use the "Send to Printer" button on G-Code files to push prints directly to the machine's `gcodes` folder.
+---
 
-## Public Sharing & Direct Links
-By default (if Private Instance Mode is OFF), anyone who can access the web interface can browse your entire collection. User accounts are only required to *manage* the vault (upload, edit, delete).
+## 2. Security & Access Control
 
-When you use the **Share** button on a model, it generates a direct, clean link to that specific item. This is purely for convenience: if you want to show a specific model to a friend, you can just send them the link and they will land exactly on the right page without having to search through your whole library.
+Under the **Security** tab:
+- **Private Instance Mode:** When enabled, unauthenticated visitors cannot view any models or library endpoints—they are immediately greeted with a login prompt. Perfect for private homelabs and internal networks.
+- **Open Registration:** Toggle whether anyone with access to the URL can create an account, or require admin invitations.
+- **Blocked IP Addresses:** GyroidVault actively protects against brute-force login attacks using rate-limiting. Flagged IPs with excessive failed attempts are listed in this panel. Administrators can review timestamps, violation reasons, and unblock IPs with a single click.
+- **256-Bit Cryptographic Security:** Session secrets and tokens are cryptographically derived and persisted locally in SQLite, ensuring logins survive container restarts.
 
-## SMTP (Email) Settings
-GyroidVault can send email notifications (like password resets or system alerts). To enable this, you need to configure your SMTP server details.
+---
 
-- Head to the **SMTP Settings** panel.
-- Enter your email provider's SMTP host (e.g., `smtp.gmail.com`), port (usually `587` or `465`), and your credentials.
-- You can use standard email providers, or your own self-hosted mail server if you're running one.
+## 3. Printer Configuration (Moonraker / Klipper)
+
+Connect your 3D printers directly to GyroidVault:
+1. Go to **Settings → Printers**.
+2. Click **Add Printer** and specify:
+   - **Printer Name:** (e.g., `Voron 2.4`, `Ender 3 V3`, `Bambu X1C / OctoPrint`)
+   - **Moonraker URL:** (e.g., `http://192.168.1.150:7125`)
+   - **API Key:** Optional Moonraker authorization key if authentication is enabled on your printer.
+3. Once configured, a **"Send to Printer"** button appears alongside all G-Code files on model detail pages. Slices are pushed directly to the printer's SD card / internal storage without leaving your browser.
+
+---
+
+## 4. Library Maintenance & Duplicates
+
+Under the **Maintenance** tab:
+- **Duplicate File Finder:** Scans your entire 3D library using SHA-256 cryptographic hashes. Identifies identical 3D models stored across different folders or collections, allowing you to reclaim valuable storage space.
+- **Library Rescan:** Trigger an immediate background scan of your `/library` path. Monitor live progress (folders traversed, models indexed, files cataloged) with the ability to pause or cancel.
+- **System Logs:** Review recent server activity, scanning milestones, and background task outputs.
+
+---
+
+## 5. SMTP & Email Notifications
+
+Configure outgoing mail for password resets and user onboarding:
+- Go to **Settings → SMTP & Mail**.
+- Enter your SMTP Host (e.g., `smtp.gmail.com`, `mail.yourdomain.com`), Port (`587` for STARTTLS or `465` for SSL), and credentials.
+- Test your configuration using the **Send Test Email** button before saving.

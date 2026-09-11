@@ -1,43 +1,84 @@
-# Usage & Features
+# Usage & Features Guide
 
-Once you have GyroidVault running and your library mapped, you're ready to start organizing. The interface is designed to be as intutive as possible.
+GyroidVault 2.0 re-imagines how 3D printer operators and makers interact with their model archives. This guide walks through the primary workspaces, 3D inspection tools, and batch organization workflows.
 
-## The Dashboard & Library Views
-Your main view shows all the 3D models found in your `/library` path. GyroidVault automatically extracts thumbnails if they are available (like in 3MF files) or generates them for STLs.
+---
 
-By default, the library is displayed as a flat grid of all your models. You can easily switch this to a **List View** using the toggle buttons at the top of the gallery if you prefer a more compact layout.
+## 1. The Library Workspace & Navigation Views
 
-However, if you prefer to navigate your collection exactly as it is structured on your physical hard drive, you can switch to **Folder View**. 
-You can enable this by going to *Settings -> System Settings* and changing the *Library View Mode* to "Folder View (browse disk)". This will replace the flat grid with an interactive file tree and folder navigation.
+GyroidVault offers two distinct ways to explore your collection:
 
-## File Structure & How Models Are Created
-GyroidVault is designed around the concept that a **Folder** on your disk represents a single **Model** in the database. 
-- When the background scanner reads your `/library` directory, every subfolder it finds that contains 3D files (`.stl`, `.3mf`, etc.) is imported as one "Model". 
-- All files inside that subfolder are grouped under that single model. 
-- If you have multiple `.stl` or `.3mf` files in the same folder, they will all belong to the same model.
-- **Documentation**: You can also include `.pdf`, `.md`, or `.txt` files in these folders or upload them directly! GyroidVault will automatically separate them into a handy "Documentation" tab under the model, keeping your 3D files clutter-free. Ideal for assembly instructions or print guides.
-- **Tip:** Avoid dumping all your raw `.stl` files directly into the root of your library. Always organize them into subfolders (e.g., `Library/Vase/vase.stl`), otherwise GyroidVault might group them all together or ignore them.
+### Flat Grid / List View (Default)
+A high-performance visual catalog displaying all models across your library.
+- **Dynamic Filtering:** Filter instantly by Category, Tag, Uploader, or CAD Format (STL, 3MF, STEP, G-Code).
+- **Search:** Instant full-text search matching model names and descriptions.
+- **View Toggle:** Switch between a spacious visual card grid and a compact row-by-row List View.
 
-## Organizing with Tags, Categories, and Collections
-Finding that one specific calibration cube among thousands of files can be a pain. That's why GyroidVault gives you multiple ways to organize your library:
+### Folder View (Browse Disk)
+For makers who prefer navigating their hard drive directory structure directly:
+- Switch to Folder View from the top toolbar or under **Settings → System Settings**.
+- Navigate through nested folders with breadcrumbs and directory trees.
+- **2x2 Folder Collages:** Folders automatically generate dynamic 2x2 image collages showing previews of the 3D files inside them.
 
-- **Categories:** The highest level of organization. Use these for broad groupings (e.g., `Functional Prints`, `Miniatures`, `Household`).
-- **Collections:** Think of these as specific projects or folders. You can group related models into a single collection (like "Skadis" or "Gridfinity"). You can also set a Collection to **Private**, which hides it (and its contents) completely from anyone without an admin account.
-- **Tags:** You can assign multiple tags to a model (e.g., `calibration`, `print-in-place`, `needs-supports`). This makes filtering and searching super easy.
-- **Custom Meta Boxes:** If you need to track specific details that don't fit into standard categories or tags, you can add Custom Metadata directly to any model's detail page.
+---
 
-### Bulk Actions
-Got a huge library that you need to organize quickly? Use the bulk selection tool to select multiple models at once. 
-- In **Folder View**, you can select multiple items to tag, delete, or move them. 
-- In **Model View (Flat Grid/List)**, you can use `Ctrl+Click` (or `Shift+Click` for a range) on model cards to select multiple items at once. A Bulk Action Bar will appear, allowing you to quickly apply tags, add them to a collection, or delete them in one fell swoop.
+## 2. Studio 2.0: Interactive 3D Inspection
 
-## The 3D Viewer & Previews
-Clicking on a model opens the detail page. Here you can actually preview the STL or standard 3MF files right in your browser. You can rotate, zoom, and inspect the model before deciding if it's the right one to print.
+Clicking on any model opens the **Studio 2.0** workspace, organized in a calm 2-column layout:
 
-**A note on Bambu Studio 3MF files:**
-Bambu Studio injects custom, proprietary data into their 3MF files that standard web 3D viewers cannot easily render. For Bambu 3MF files, GyroidVault will extract and display the static 2D thumbnail picture embedded inside the file, but it cannot currently render the full interactive 3D preview. Standard STL files and generic 3MF files will render in full 3D perfectly.
+### Multi-Part Assembly (`✦ All Parts on Build Plate`)
+If your project contains multiple STL or 3MF parts (e.g. a multi-body robot, phone stand, or articulated figurine):
+- The **Part Selector** lets you inspect each part individually.
+- Switch to **✦ All Parts on Build Plate** to load and render every component simultaneously in the 3D viewport.
+- Each part is rendered in a distinct filament color from a harmonious CAD palette, allowing you to check tolerances, orientation, and fit before printing.
 
-## G-Code Analysis & Printer Integration
-If you upload or scan sliced `.gcode` files, GyroidVault performs deep analysis to provide you with insights directly on the model page.
-- **Metadata Extraction:** View print time, filament weight, cost, infill percentage/pattern, layer heights, nozzle/bed temperatures, and maximum volumetric speed.
-- **Moonraker/Klipper 1-Click Print:** If you configure your 3D printers in the System Settings, you can click **"Send to Printer"** right next to any G-Code file to upload it directly to your Klipper machine without leaving GyroidVault.
+### Real-Time Physical Millimeter Dimensions
+No more guessing if a model will fit your printer's build volume:
+- GyroidVault automatically computes the physical geometry bounding box and displays it directly in the viewer:
+  `📐 120.4 × 85.0 × 42.1 mm`
+- Dimensions update dynamically when switching between individual parts and the complete assembly.
+
+### Interactive Bottom Studio Dock
+- **Camera Angles:** Jump instantly between `Iso` (Isometric), `Top`, `Front`, and `Side` orthogonal views.
+- **Shading Modes:** Switch between `Solid` surface shading, `Wireframe` mesh triangle inspection, and semi-transparent `X-Ray` mode to examine internal cavities.
+- **Live Filament Swatches:** Test real-time material colors (Cyan, Emerald, Orange, Purple, Gold, White, Slate) with a single click.
+- **1-Click Cover Snapshot (`Cover`):** Capture your current camera angle, zoom, and orientation directly as the model's official primary thumbnail.
+- **Fullscreen Studio:** Click the expand icon or press `F` to enter true fullscreen CAD inspection (`Esc` to return).
+
+---
+
+## 3. Organizing with Categories, Tags & Collections
+
+### Categories
+High-level classifications (e.g., `Functional`, `Decorative`, `Mechanical`, `Tools`, `Miniatures`). Each category has a customizable color badge.
+
+### Tags
+Granular descriptive markers (e.g., `print-in-place`, `gridfinity`, `no-supports`, `m3-hardware`). Easily appended or searched.
+
+### Collections & 2x2 Collages
+Group related models into dedicated project albums:
+- Great for multi-model kits, client jobs, or thematic groups.
+- Set a collection to **Private** to hide it from read-only viewers and guests.
+- **1-Click ZIP Streaming:** Download an entire collection as a single compressed archive directly from the browser without server disk bottlenecks.
+
+---
+
+## 4. Power Batch Editing
+
+To organize dozens or hundreds of models quickly:
+1. In the main Library view, hold `Ctrl` (or `Cmd` on Mac) and click model cards to multi-select. Hold `Shift` to select a range.
+2. A frosted glass **Batch Action Dock** will slide up from the bottom of the screen.
+3. Perform instant bulk operations:
+   - **Tag:** Add tags or replace existing tags across all selected items.
+   - **Collection:** Add all selected models to a project collection.
+   - **Delete:** Safely remove multiple models in one operation with confirmation.
+
+---
+
+## 5. Extended G-Code Analysis & Toolpath Preview
+
+When you upload or scan sliced `.gcode` or `.bgcode` files, GyroidVault parses deep slicer metadata:
+- Estimated print duration, filament weight in grams, and total print cost.
+- Layer height, infill percentage and pattern, nozzle diameter, and bed temperature.
+- **Interactive Layer-by-Layer Preview:** Inspect G-Code toolpaths with live layer sliders, Z-height readouts, and nozzle path animations.
+- **Send to Printer:** Direct 1-click upload to configured Moonraker / Klipper printers.

@@ -1,23 +1,46 @@
 # Troubleshooting & FAQ
 
-Running into issues? Here are a few common problems and how to fix them.
-
-### I don't see any models in my library!
-This is almost always an issue with the Docker volume mappings. Double check that the `/library` path inside the container is mapped to the actual folder on your host machine where your files are. Also make sure the container has read permissions for those files.
-
-### The 3D viewer is lagging or won't load
-The in-browser 3D viewer is pretty powerful, but very complex and high-poly STL files can bring your web browser to its knees. If a file is over 50MB, the viewer might struggle depending on your computers hardware. Try opening it directly in your slicer instead.
-
-### "Send to Slicer" doesn't do anything
-1. Make sure the slicer is actually installed on the computer you are browsing from (not the server!).
-2. Check your browser settings. You might have accidentally blocked the popup or protocol handler. Try clearing your browser site settings for GyroidVault.
-
-### My thumbnails are missing
-If you just added a bunch of new files, give the server a few minutes to process them. Generating thumbnails in the background can take a little bit of time for large batches.
-
-### Mac / Apple Silicon Users (localhost not responding)
-If GyroidVault doesn't respond on `http://localhost:3457/` after starting the Docker container, try navigating to `http://127.0.0.1:3457/` instead. This is a common Docker networking quirk on Mac OSX where `localhost` fails to resolve the bound port correctly.
+Encountering an issue or unexpected behavior? Here are solutions to common questions and setup checks.
 
 ---
 
-If your issue isn't listed here, please open a bug report on the GitHub repository so I can take a look!
+### 1. I don't see any models after starting the container
+- **Volume Mappings:** Verify that your `/library` Docker volume path accurately points to the directory containing your 3D files on the host machine.
+- **Subfolder Structure:** GyroidVault recognizes folders containing 3D files (`.stl`, `.3mf`, `.step`, `.gcode`) as individual models. Ensure your files are arranged in subdirectories rather than dumped as loose files in the root.
+- **Scan Status:** On a fresh install, head to **Settings → Maintenance** and check if a background scan is running or click **Scan for New Files**.
+
+---
+
+### 2. Can GyroidVault handle very large libraries (e.g. 2TB+)?
+Yes! GyroidVault 2.0 is specifically optimized for large repositories:
+- **Asynchronous Scanner:** Directory traversal yields to the event loop so the server remains fully responsive while indexing.
+- **Throttled Commits:** Database writes occur every 1,000 items to prevent disk I/O bottlenecks.
+- **300MB Archive Limit:** Compressed `.zip` archives larger than 300MB are cataloged without buffering their entire contents into RAM, avoiding Out-Of-Memory crashes.
+- **Paginated Views:** The UI uses indexed database queries with pagination (24 items per page), keeping memory usage low whether you have 50 or 50,000 models.
+
+---
+
+### 3. The 3D viewer is slow or won't load
+- **WebGL Hardware Acceleration:** Ensure hardware acceleration is enabled in your browser settings (`chrome://settings/system` or `edge://settings/system`).
+- **High-Polygon Meshes:** Incredibly dense 3D scans (e.g. 50M+ polygons or files >200MB) can saturate browser WebGL memory. For massive raw scans, consider simplifying the mesh or opening directly in your desktop slicer.
+
+---
+
+### 4. "Open in Slicer" doesn't launch my application
+- Make sure the slicer is installed on the computer you are browsing from (not the server!).
+- Check if your browser blocked protocol handlers. When prompted the first time, make sure to check "Always allow".
+- In your slicer's preferences, ensure URL scheme registration is enabled (e.g., OrcaSlicer Preferences → "Associate with file extensions & URL protocols").
+
+---
+
+### 5. Mac / Apple Silicon Users (`localhost` not responding)
+If GyroidVault doesn't respond on `http://localhost:3457/` immediately after starting the container on macOS:
+- Try navigating to `http://127.0.0.1:3457/` instead.
+- This is a well-known Docker for Mac networking quirk where `localhost` IPv6 resolution clashes with port bindings.
+
+---
+
+### 6. Where can I report bugs or ask questions?
+- **GitHub Issues:** [github.com/TeeCodeDev/GyroidVault/issues](https://github.com/TeeCodeDev/GyroidVault/issues)
+- **Unraid Community:** Support thread in the Unraid Community Applications forum.
+- **Official Website:** [gyroidvault.com](https://gyroidvault.com)
