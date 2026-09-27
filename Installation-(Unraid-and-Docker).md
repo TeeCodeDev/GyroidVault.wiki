@@ -12,20 +12,20 @@ Installing GyroidVault on Unraid takes less than a minute through **Community Ap
 2. Search for **GyroidVault** in the search bar.
 3. Click **Install**.
 4. The template comes pre-configured. Ensure your volume paths match your storage layout:
-   - **AppData (`/app/data`)**: Map to `/mnt/user/appdata/gyroidvault`. This holds your SQLite database, custom settings, and generated thumbnails.
-   - **Library (`/library`)**: **Most important mapping!** Point this to the root share where your 3D models live (e.g. `/mnt/user/3Dprints` or `/mnt/user/data/models`).
-   - **WebUI Port**: Default container port is `3000`, typically mapped to host port `3457` (or any free port you prefer).
+   - **AppData (/app/data)**: Map to /mnt/user/appdata/gyroidvault. This holds your SQLite database, custom settings, and generated thumbnails.
+   - **Library (/library)**: **Most important mapping!** Point this to the root share where your 3D models live (e.g. /mnt/user/3Dprints or /mnt/user/data/models).
+   - **WebUI Port**: Default container port is 3000, typically mapped to host port 3457 (or any free port you prefer).
 5. Click **Apply**. Unraid will download the image and launch the container.
 
-> 💡 **Read Permissions:** GyroidVault reads your 3D files non-destructively. Ensure the container has read permissions on your 3D models share.
+> 💡 **Read Permissions:** GyroidVault reads your 3D files non-destructively. Ensure the container has read permissions on your 3D models share (and write permissions if you plan to upload/move files via the WebUI).
 
 ---
 
 ## 2. Docker Compose
 
-For Debian, Ubuntu, TrueNAS SCALE, or homelab Docker setups, Docker Compose is the most convenient method:
+For Debian, Ubuntu, TrueNAS SCALE, Proxmox, or homelab Docker setups, Docker Compose is the most convenient method:
 
-```yaml
+`yaml
 services:
   gyroidvault:
     image: ghcr.io/teecodedev/gyroidvault:latest
@@ -39,20 +39,25 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - LIBRARY_PATH=/library
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     restart: unless-stopped
-```
+`
 
 Run:
-```bash
+`ash
 docker compose up -d
-```
-Then open your browser to `http://<your-server-ip>:3457`.
+`
+Then open your browser to http://<your-server-ip>:3457.
 
 ---
 
-## 3. Standard Docker CLI (`docker run`)
+## 3. Standard Docker CLI (docker run)
 
-```bash
+`ash
 docker run -d \
   --name=gyroidvault \
   -p 3457:3000 \
@@ -61,22 +66,30 @@ docker run -d \
   -e LIBRARY_PATH=/library \
   --restart unless-stopped \
   ghcr.io/teecodedev/gyroidvault:latest
-```
+`
 
 ---
 
-## 4. Large Libraries & 2TB+ Performance Tips
+## 4. Container Health Check Endpoint (/healthz)
 
-GyroidVault 2.0 features an asynchronous background scanner designed specifically for large model repositories:
-- **Non-blocking indexing:** Scanning runs in the background without freezing the UI or web server.
-- **Throttled database commits:** Changes are persisted to SQLite every 1,000 items to avoid disk saturation.
-- **In-memory archive safety:** Archives exceeding 300MB are safely cataloged without unzipping into RAM, preventing Out-Of-Memory (OOM) crashes.
-- **First Scan:** On initial boot with a multi-terabyte library, the scanner will index models in the background. You can monitor live progress under **Settings → System Settings → Scan Status**.
+Starting in **v2.2.0**, GyroidVault exposes a lightweight health check endpoint at GET /healthz:
+- Verifies application uptime and live SQLite database connectivity (SELECT 1).
+- Returns HTTP 200 OK with {"status":"ok","version":"2.2.0","uptime":...}.
+- Ideal for Docker health checks, Uptime Kuma, Homepage, or reverse proxies.
 
 ---
 
-## 5. First Boot & Admin Setup
+## 5. Large Libraries & 2TB+ Performance Tips
 
-1. Once the container is running, open `http://<server-ip>:3457`.
+GyroidVault features an asynchronous background scanner and paginate-then-hydrate SQLite queries designed for large repositories:
+- **Sub-80ms Queries (v2.1.1+):** Tested on libraries with 20,000+ models and 180,000+ files.
+- **Non-blocking indexing:** Scanning runs in the background with event-loop yields without freezing the UI or web server.
+- **Configurable ZIP Scanning:** Under **Settings → General**, you can toggle whether .zip archives should be deep-indexed or treated as regular files.
+
+---
+
+## 6. First Boot & Admin Setup
+
+1. Once the container is running, open http://<server-ip>:3457.
 2. The very first user account registered on a fresh instance is automatically granted the **Administrator** role.
 3. No registration token or invite code is needed for this initial admin account.
