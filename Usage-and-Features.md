@@ -6,21 +6,28 @@ GyroidVault re-imagines how 3D printer operators and makers interact with their 
 
 ## 1. The Library Workspace & Navigation Views
 
-GyroidVault offers two distinct ways to explore your collection:
+GyroidVault offers flexible ways to explore your collection:
 
-### Flat Grid / List View (Default)
+### Flat Grid / List View (All Models)
 A high-performance visual catalog displaying all models across your library:
-- **Quick Format Filter Pills (v2.2.0):** Use the one-click format pills (All, STL, 3MF, STEP, G-Code, OBJ) right in the top toolbar—or click any format badge directly on a model card—to filter by file type.
-- **Live Library Summary Counter (v2.2.0):** Keep track of your active model count and total indexed storage size right in the toolbar.
+- **Hover Tooltips for Truncated Names (v2.3.0 / Issue #82):** Long filenames and model titles truncated by ellipsis now display their complete, untruncated name via a native hover tooltip.
+- **Quick Format Filter Pills:** Use the one-click format pills (All, STL, 3MF, STEP, G-Code, OBJ) right in the top toolbar—or click any format badge directly on a model card—to filter by file type.
+- **Live Library Summary Counter:** Keep track of your active model count and total indexed storage size right in the toolbar.
 - **Dynamic Filtering & Sorting:** Filter by Category, Tag, or Uploader, and sort by newest, name, or file size.
+- **Maintenance Filters:** Quickly isolate models that haven't been tagged or categorized yet using the **Uncategorized** and **Untagged** options.
 - **View Toggle:** Switch between a visual card grid and a compact row-by-row List View.
 
 ### Folder View (Browse Disk)
 For makers who prefer navigating their hard drive directory structure directly:
-- Switch to **Folder Explorer (Browse)** from the sidebar or set it as your default view in **Settings → General**.
+- Switch to **Folder Explorer (Browse)** from the sidebar or set it as your default landing view in **Settings → User Interface**.
 - Navigate through nested folders with breadcrumbs and directory trees.
 - **2x2 Folder Collages:** Folders automatically generate dynamic 2x2 image collages showing previews of the 3D files inside them.
 - **In-Place ZIP Archive Support:** .zip archives can either be deep-scanned (allowing you to preview and stream 3D files directly from inside the archive without manual extraction) or indexed as regular downloadable files.
+
+### Library Scan Modes (Folder Mode vs. File Mode) (v2.3.0 / Issue #5)
+Administrators can choose how disk folders are organized in **Settings → System**:
+- **Folder Mode (Recommended):** Treats each subfolder as a single multi-part model (ideal for assemblies, kits, and multi-color prints).
+- **File Mode:** Treats each standalone 3D file as its own model, automatically grouping companion image and `.gcode` files sharing the same base name.
 
 ---
 
@@ -30,9 +37,9 @@ Clicking on any model opens the **Studio 2.0** workspace, organized in a clean 2
 
 ### Supported 3D & CAD Formats
 - **STL & OBJ:** Fast hardware-accelerated mesh rendering with automatic smooth surface normal calculation.
-- **3MF:** Multi-object support plus automatic extraction of embedded slicer thumbnails and metadata.
-- **STEP / STP (v2.1.0):** Built-in OpenCASCADE WebAssembly tessellation renders parametric CAD .step / .stp files directly in the browser.
-- **Fusion 360 .f3d (v2.1.0):** Automatically extracts embedded preview thumbnails when indexing .f3d design files.
+- **3MF:** Multi-object support, realistic shading, plus automatic extraction of embedded slicer thumbnails and metadata.
+- **STEP / STP:** Built-in OpenCASCADE WebAssembly tessellation renders parametric CAD .step / .stp files directly in the browser.
+- **Fusion 360 .f3d:** Automatically extracts embedded preview thumbnails when indexing .f3d design files.
 
 ### Multi-Part Assembly (✨ All Parts on Build Plate)
 If your project contains multiple STL, 3MF, or STEP parts (e.g. a multi-body enclosure, robot, or articulated print):
@@ -61,8 +68,7 @@ No more guessing if a model will fit your printer's build volume:
 High-level classifications (e.g., Functional, Decorative, Mechanical, Tools, Miniatures). Each category has a customizable color badge.
 
 ### Tags
-Granular descriptive markers (e.g., print-in-place, gridfinity, 
-o-supports, m3-hardware). Easily appended or searched.
+Granular descriptive markers (e.g., `print-in-place`, `gridfinity`, `no-supports`, `m3-hardware`). Easily appended or searched.
 
 ### Collections & 2x2 Collages
 Group related models into dedicated project albums:
@@ -79,7 +85,7 @@ To organize dozens or hundreds of models or folders quickly:
 1. In **All Models** or **Folder Explorer (Browse)**, click the selection checkbox on cards (or hold Ctrl / Shift to select multiple items).
 2. A floating **Batch Action Bar** will slide up at the bottom of the screen.
 3. Perform instant bulk operations across all selected items:
-   - **Category (v2.2.0):** Assign a category (or clear the category) across all selected models or folders at once.
+   - **Category:** Assign a category (or clear the category) across all selected models or folders at once.
    - **Tag:** Add tags or replace existing tags across all selected items.
    - **Collect:** Add all selected models to a project collection.
    - **Move (Folder Explorer):** Move multiple files or folders to a different directory on disk.
